@@ -1,14 +1,28 @@
 # A Formally Verified Counterexample to Local Fiber Weak Homotopy Equivalence for Proper Maps Between Locally Weakly Contractible Spaces
 
+[![Lean 4 Kernel CI](https://github.com/h1neolzr7f/locally-weakly-contractible-disproof/actions/workflows/lean-verify.yml/badge.svg)](https://github.com/h1neolzr7f/locally-weakly-contractible-disproof/actions/workflows/lean-verify.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24772992.svg)](https://doi.org/10.5281/zenodo.24772992)
 [![License: CC BY 4.0 / MIT](https://img.shields.io/badge/License-CC%20BY%204.0%20%2F%20MIT-blue.svg)](LICENSE)
 [![Lean 4](https://img.shields.io/badge/Lean-v4.33.1-blueviolet.svg)](lean/lean-toolchain)
-[![Kernel Axioms](https://img.shields.io/badge/Axioms-Standard%20Only-brightgreen.svg)](reports/verification_report.json)
 
 **Authors:** `litangking` ([ORCID 0009-0004-8721-354X](https://orcid.org/0009-0004-8721-354X), corresponding: `dinglitangking@gmail.com`), `yv bian` ([ORCID 0009-0002-6149-1264](https://orcid.org/0009-0002-6149-1264)), `hanhai bei` ([ORCID 0009-0002-3372-995X](https://orcid.org/0009-0002-3372-995X)), `freeman` ([ORCID 0009-0004-0913-7297](https://orcid.org/0009-0004-0913-7297)), `12gg` ([ORCID 0009-0001-2046-7703](https://orcid.org/0009-0001-2046-7703)), `YAN SANG` ([ORCID 0009-0001-8935-8572](https://orcid.org/0009-0001-8935-8572)), `JKLORI` ([ORCID 0009-0003-8860-3972](https://orcid.org/0009-0003-8860-3972)), `zorda` ([ORCID 0009-0003-7762-847X](https://orcid.org/0009-0003-7762-847X)), `Jasm1ne` ([ORCID 0009-0002-4589-3749](https://orcid.org/0009-0002-4589-3749))  
 **Affiliation:** Litang Academic Club (理塘学术俱乐部)  
-**Preprint PDF:** [`paper/main.pdf`](paper/main.pdf)  
+**Preprint PDF:** [`paper/main.pdf`](paper/main.pdf)   · **Statement Audit:** [`DEVIATIONS.md`](DEVIATIONS.md)  
 **Problem Reference:** [MathOverflow Question 447546](https://mathoverflow.net/questions/447546) (posed by `user42024`; comments by Connor Malin, John Wiltshire-Gordon, and `mlainz`; formalized in Lean 4 by `@AndrewG179` as `OMA.S_mo_447546.main` in `lefttosolve2/open-math-agents`)
+
+## Formal Statement (Third-Party Frozen)
+
+From [`lean/OMAStatements/S_mo_447546.lean`](lean/OMAStatements/S_mo_447546.lean) (third-party frozen statement by `@AndrewG179`; see [`DEVIATIONS.md`](DEVIATIONS.md)):
+
+```lean
+theorem main :
+    ∀ (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y] [T2Space X] [T2Space Y]
+      [ParacompactSpace X] [ParacompactSpace Y],
+      locallyWeaklyContractible X → locallyWeaklyContractible Y →
+      ∀ (f : X → Y), IsProperMap f → ∀ (y : Y) (V : Set Y), IsOpen V → y ∈ V →
+        ∃ U : Set Y, IsOpen U ∧ y ∈ U ∧ U ⊆ V ∧
+          sameWeakType (TopCat.of (f ⁻¹' U : Set X)) (TopCat.of (f ⁻¹' {y} : Set X)) := by sorry
+```
 
 ## Main Result
 
@@ -31,8 +45,6 @@ We formally disprove `OMA.S_mo_447546.main` (`OMA.disproof`) with an elementary 
 #    and 20 non-interval open neighborhoods (~0.46s)
 python3 scripts/01_verify_artifact.py lean/mo-447546.lean lean/OMAStatements/S_mo_447546.lean reports/verification_report.json
 
-# 2. Run automated Claim-Evidence, Lean-Traceability, and Zenodo 100-point Readiness Audit
-python3 scripts/03_review_harness.py .
 
 # 3. Recompile paper/main.pdf from LaTeX source (requires tectonic)
 python3 scripts/04_build_paper.py paper/main.tex
@@ -46,6 +58,12 @@ lake exe cache get
 lake build OMAStatements.S_mo_447546
 lake env lean mo-447546.lean
 ```
+
+## Scope & Methodology Disclosure
+
+- **Catalog Tier**: `formalization` (Substantial Formalization)
+- **Statement Fidelity**: Exact match to OMA.S_mo_447546.main.
+- **AI Assistance & Trust Boundary**: Open-access Zenodo preprint (not yet peer-reviewed by a traditional journal). Proof exploration, Lean 4 formalization, and manuscript drafting involved AI-assisted workflows under human curation; mathematical correctness rests solely on the Lean 4.33.1 kernel check against the frozen third-party statement (`OMA.S_mo_447546.main`) running publicly in [`.github/workflows/lean-verify.yml`](.github/workflows/lean-verify.yml) and the independent Python replay script. See [`DEVIATIONS.md`](DEVIATIONS.md).
 
 ## Repository Layout
 
