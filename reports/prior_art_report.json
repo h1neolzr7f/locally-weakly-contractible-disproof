@@ -1,0 +1,200 @@
+{
+  "generated_at_utc": "2026-12-03T07:24:55Z",
+  "problem_id": "mo-447546",
+  "lefttosolve_primary_audit": {
+    "upstream_commit_checked": "29f946d4efcaf4e1e9ed52160fa9005c7bcde8b3",
+    "statement_exists_on_main": true,
+    "proof_merged_on_main": false,
+    "pending_api_status": "unavailable: HTTP Error 503: Service Unavailable",
+    "competing_pending_prs": null,
+    "pending_as_of": null,
+    "github_open_prs_observed": [
+      {
+        "number": 127082,
+        "title": "mo-447546",
+        "user": "marcusbuffett",
+        "created_at": "2026-11-30T00:21:32Z"
+      },
+      {
+        "number": 185269,
+        "title": "[batch] 1 files: mo-447546",
+        "user": "h1neolzr7f",
+        "created_at": "2026-12-02T20:39:58Z"
+      }
+    ]
+  },
+  "zenodo_records": [
+    {
+      "query": "\"locally weakly contractible\" \"proper map\"",
+      "doi": "10.5281/zenodo.24564826",
+      "title": "Biological Homochirality as Lineage-Maintained Molecular Handedness",
+      "publication_date": "2026-11-26",
+      "creators": [
+        "Smith, Maria"
+      ]
+    },
+    {
+      "query": "\"locally weakly contractible\" \"proper map\"",
+      "doi": "10.5281/zenodo.21427552",
+      "title": "Oriented Real Blowup",
+      "publication_date": "2011-10-11",
+      "creators": [
+        "Gilliam, William Daniel"
+      ]
+    },
+    {
+      "query": "\"locally weakly contractible\" \"proper map\"",
+      "doi": "10.5281/zenodo.24767073",
+      "title": "A sharp degree–radius bound for rational proper maps of spherical annuli",
+      "publication_date": "2026-12-03",
+      "creators": [
+        "He, Zixuan"
+      ]
+    },
+    {
+      "query": "\"locally weakly contractible\" \"proper map\"",
+      "doi": "10.5281/zenodo.6212121",
+      "title": "Hyleoglomeris sinuata Chang, 2010, sp. nov.",
+      "publication_date": "2010-12-31",
+      "creators": [
+        "Chang, Hsueh-Wen"
+      ]
+    },
+    {
+      "query": "mo-447546",
+      "doi": "10.3390/coatings9020085",
+      "title": "Design of Highly Active Electrodes for Hydrogen Evolution Reaction Based on Mo-Rich Alloys Electrodeposited from Ammonium Acetate Bath",
+      "publication_date": "2019-01-30",
+      "creators": [
+        "Vernickaite Edita",
+        "Bersirova Oksana",
+        "Cesiulis Henrikas",
+        "Tsyntsaru Natalia"
+      ]
+    },
+    {
+      "query": "mo-447546",
+      "doi": "10.5281/zenodo.13986574",
+      "title": "FrancescSerratosa/MO-NanoDatabase: MO-NanoDatabase",
+      "publication_date": "2024-10-24",
+      "creators": [
+        "Serratosa, Francesc",
+        "Segura Alabart, Natàlia"
+      ]
+    },
+    {
+      "query": "mo-447546",
+      "doi": "10.1002/ardp.18691880327",
+      "title": "Wa-mo, Bamboo muchroom, Than-mo",
+      "publication_date": "1869-01-01",
+      "creators": [
+        "Köhler,"
+      ]
+    },
+    {
+      "query": "mo-447546",
+      "doi": "10.5281/zenodo.17064950",
+      "title": "Wandecairang/2025-Mo-RAC: Data Mo RAC",
+      "publication_date": "2025-09-05",
+      "creators": [
+        "Wandecairang",
+        "Michael Short"
+      ]
+    },
+    {
+      "query": "mo-447546",
+      "doi": "10.5281/zenodo.24539587",
+      "title": "MO-ERNAO",
+      "publication_date": "2026-11-25",
+      "creators": [
+        "Sanjalawe, Yousef"
+      ]
+    },
+    {
+      "query": "mo-447546",
+      "doi": "10.5281/zenodo.10401296",
+      "title": "Mo-BiVo4",
+      "publication_date": "2023-12-18",
+      "creators": [
+        "Beranek, Radim",
+        "Streb, Carsten"
+      ]
+    },
+    {
+      "query": "mo-447546",
+      "doi": "10.5281/zenodo.24756832",
+      "title": "MO-ERNAO",
+      "publication_date": "2026-12-02",
+      "creators": [
+        "Sanjalawe, Yousef"
+      ]
+    },
+    {
+      "query": "mo-447546",
+      "doi": "10.5281/zenodo.3756201",
+      "title": "Anomalous datasets for 6UG0 and 6VXT",
+      "publication_date": "2020-04-17",
+      "creators": [
+        "Kang, Wonchull",
+        "Lee, Chi Chung",
+        "Jasniewski, Andrew J",
+        "Ribbe, Markus W"
+      ]
+    }
+  ],
+  "arxiv_preprints": [],
+  "openalex_works": [
+    {
+      "title": "On the homotopy classification of proper Fredholm maps into a Hilbert space",
+      "year": 2018,
+      "doi": "https://doi.org/10.1515/crelle-2017-0054",
+      "authors": [
+        "Alberto Abbondandolo",
+        "Thomas O. Rot"
+      ]
+    },
+    {
+      "title": "Parametrized spaces model locally constant homotopy sheaves",
+      "year": 2007,
+      "doi": "https://doi.org/10.1016/j.topol.2007.11.001",
+      "authors": [
+        "Michael Shulman"
+      ]
+    },
+    {
+      "title": "Homotopy types of topological stacks",
+      "year": 2012,
+      "doi": "https://doi.org/10.1016/j.aim.2012.04.001",
+      "authors": [
+        "Behrang Noohi"
+      ]
+    },
+    {
+      "title": "A stratified homotopy hypothesis",
+      "year": 2018,
+      "doi": "https://doi.org/10.4171/jems/856",
+      "authors": [
+        "David Ayala",
+        "John Francis",
+        "Nick Rozenblyum"
+      ]
+    },
+    {
+      "title": "Global Homotopy Theory",
+      "year": 2018,
+      "doi": "https://doi.org/10.1017/9781108349161",
+      "authors": [
+        "Stefan Schwede"
+      ]
+    },
+    {
+      "title": "Dimension of maps, universal spaces, and homotopy",
+      "year": 2008,
+      "doi": "https://doi.org/10.1007/s10958-008-9233-x",
+      "authors": [
+        "A. Karasev",
+        "Vesko Valov"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "title": "A Formally Verified Counterexample to Local Fiber Weak Homotopy Equivalence for Proper Maps Between Locally Weakly Contractible Spaces",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-03",
+  "creators": [
+    {
+      "name": "litangking",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-8721-354X"
+    },
+    {
+      "name": "bian, yv",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-6149-1264"
+    },
+    {
+      "name": "bei, hanhai",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-3372-995X"
+    },
+    {
+      "name": "freeman",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-0913-7297"
+    },
+    {
+      "name": "12gg",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-2046-7703"
+    },
+    {
+      "name": "SANG, YAN",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-8935-8572"
+    },
+    {
+      "name": "JKLORI",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0003-8860-3972"
+    },
+    {
+      "name": "zorda",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0003-7762-847X"
+    },
+    {
+      "name": "Jasm1ne",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-4589-3749"
+    }
+  ],
+  "description": "<p>We present a completely self-contained, elementary, and formally verified disproof in Lean 4 of MathOverflow Question 447546 (posed by user42024; formalized as OMA.S_mo_447546.main by @AndrewG179 in lefttosolve2/open-math-agents), which asks whether every proper map f : X -> Y between Hausdorff, paracompact, locally weakly contractible topological spaces admits, around every y in Y, a neighborhood base of open sets U such that f^{-1}(U) has the same weak homotopy type as the fiber f^{-1}({y}).</p><p><strong>Counterexample &amp; Proof Method:</strong> Taking X = [0, 1], Y = R (both locally convex, hence Hausdorff, paracompact, and locally weakly contractible), the proper continuous map f(t) = t * (sin(1/t)^2 + t) with f(0) = 0, basepoint y = 0, and V = (-1/100, 1/100), we show that the zero fiber is the single contractible point f^{-1}({0}) = {0} (|pi_0| = 1). Yet for every open neighborhood U containing 0 inside (-1/100, 1/100), extracting r = sup{t >= 0 | [0, t) subset U} in (0, 1/100] (so r not in U) and k = floor(1/(pi*sqrt(r))) + 1 yields y_k = 1/((k + 1/2)*pi) < x_k = 1/(k*pi) with f(x_k) = x_k^2 < r < y_k < f(y_k). The Intermediate Value Theorem produces a barrier z in (y_k, x_k) with f(z) = r not in U separating 0 from x_k in f^{-1}(U), proving |pi_0(f^{-1}(U))| >= 2 and refuting any zigzag of weak homotopy equivalences (sameWeakType) between f^{-1}(U) and f^{-1}({0}). Moreover, |pi_0(f^{-1}((-eps, eps)))| diverges asymptotically as 1/(pi*eps) - 1/(pi*sqrt(eps)) as eps -> 0+ (from 29 components at eps = 0.01 to 6,322 components at eps = 5e-5).</p><p><strong>Verification:</strong> Complete 378-line (16,322-byte) Lean 4.33.1 + Mathlib disproof (OMA.disproof; 11 theorems/lemmas, 3 definitions/abbreviations, 0 custom instances; zero sorry, zero axiom, zero native_decide; standard axioms propext, Classical.choice, Quot.sound only), independently cross-checked in 0.46 s via 60-digit Decimal and exact rational Machin-enclosure arithmetic in Python across 100 thresholds r in [1e-10, 1e-2], 12 exact component-census radii, and 20 non-interval open neighborhoods.</p>",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "proper maps",
+    "locally weakly contractible spaces",
+    "weak homotopy equivalence",
+    "path components",
+    "Intermediate Value Theorem",
+    "tame topology",
+    "Lean 4",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/h1neolzr7f/locally-weakly-contractible-disproof",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://mathoverflow.net/questions/447546",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Corresponding author: litangking (dinglitangking@gmail.com; GitHub: h1neolzr7f). Original question posed by user42024 on MathOverflow 447546 (comments by Connor Malin, John Wiltshire-Gordon, and mlainz); formalized in Lean 4 by @AndrewG179 as OMA.S_mo_447546.main in lefttosolve2/open-math-agents. Proof SHA-256: 0993c9e6726e0509ca3cea41fa4b0333f25d8a2b242bf075cab5df4c53466e5f."
+}

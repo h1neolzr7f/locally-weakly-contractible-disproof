@@ -1,0 +1,138 @@
+{
+  "paper_review_checks": [
+    {
+      "check": "Claim-Evidence: Proof SHA-256 digest (0993c9e6726e0509ca3cea41fa4b0333f25d8a2b242bf075cab5df4c53466e5f)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Statement SHA-256 digest (e266d4c07a50a3e42932fb8707e05af42609d6fd96c9b10af717910c3a57ca5d)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean lines (378)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean bytes (16{,}322)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Statement lines (43)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Statement bytes (1{,}900)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Theorem/lemma count (11)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Definition/abbrev count (3)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean margin bound (4/25)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Grid points verified (10{,}000)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Trough-peak pairs (500)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: IVT thresholds verified (100)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Radii censused (12)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Max components observed (6{,}322)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Non-interval open sets verified (20)",
+      "pass": true
+    },
+    {
+      "check": "Lean declaration traceability (14 declarations in both .lean and main.tex)",
+      "pass": true,
+      "missing": []
+    },
+    {
+      "check": "Attribution & prior-art honesty: credits user42024, Connor Malin, John Wiltshire-Gordon, @AndrewG179, and discloses unmerged PR #127082",
+      "pass": true
+    },
+    {
+      "check": "Locked 9-author ORCID roster present in main.tex (including zorda and Jasm1ne)",
+      "pass": true,
+      "missing": []
+    },
+    {
+      "check": "Zero spaces inside \\code{} / \\tcode{}",
+      "pass": true,
+      "hits": []
+    },
+    {
+      "check": "LaTeX zero severe Overfull hbox (>10pt)",
+      "pass": true,
+      "hits": []
+    },
+    {
+      "check": "LaTeX zero Undefined refs/citations",
+      "pass": true,
+      "hits": []
+    }
+  ],
+  "zenodo_readiness_audit": {
+    "score": 100.0,
+    "badge": "READY",
+    "dimensions": {
+      "metadata_40pct": {
+        "score": 100.0,
+        "checks": {
+          ".zenodo.json exists": true,
+          ".zenodo.json valid schema": true,
+          "CITATION.cff exists": true,
+          "LICENSE exists": true,
+          "README.md exists": true
+        }
+      },
+      "structure_25pct": {
+        "score": 100.0,
+        "checks": {
+          "README entry point clear": true,
+          "Ordered scripts/ present": true,
+          "Separated lean/ & paper/ & reports/": true,
+          "No junk files": true,
+          ".gitignore present": true
+        }
+      },
+      "reproducibility_20pct": {
+        "score": 100.0,
+        "checks": {
+          "lean-toolchain pinned": true,
+          "lakefile.toml present": true,
+          "No hardcoded absolute paths": true,
+          "Makefile / workflow present": true
+        },
+        "abs_path_files": []
+      },
+      "content_15pct": {
+        "score": 100.0,
+        "checks": {
+          "Repo size < 100MB": true,
+          "Zero secrets/tokens detected": true
+        },
+        "secret_hits": [],
+        "total_bytes": 5180307
+      }
+    }
+  }
+}

@@ -1,0 +1,658 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[top=0.72in,bottom=0.72in,left=0.84in,right=0.84in]{geometry}
+\linespread{0.97}
+\emergencystretch=1.5em
+\usepackage{fontspec}
+\newfontfamily\cjkfont{Noto Serif CJK SC}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds,decorations.pathreplacing}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!70!black]{hyperref}
+\urlstyle{tt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\I}{[0,1]}
+\newcommand{\TopCat}{\mathbf{Top}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\code}[1]{{\normalfont\texttt{\small\nolinkurl{#1}}}}
+\newcommand{\tcode}[1]{{\normalfont\texttt{\scriptsize\nolinkurl{#1}}}}
+\newcommand{\orcidicon}[1]{\href{https://orcid.org/#1}{\,\tikz[baseline=-0.55ex]\node[circle,fill={rgb,255:red,166;green,206;blue,57},inner sep=0.7pt,text=white,font=\sffamily\bfseries\tiny]{iD};}}
+
+\title{\textbf{A Formally Verified Counterexample to Local Fiber\\ Weak Homotopy Equivalence for Proper Maps Between\\ Locally Weakly Contractible Spaces}}
+
+\author{
+  \textbf{litangking}\orcidicon{0009-0004-8721-354X}\thanks{Corresponding author: \href{mailto:dinglitangking@gmail.com}{\code{dinglitangking@gmail.com}} (GitHub: \href{https://github.com/h1neolzr7f}{\code{h1neolzr7f}}).},
+  \textbf{yv bian}\orcidicon{0009-0002-6149-1264},
+  \textbf{hanhai bei}\orcidicon{0009-0002-3372-995X},
+  \textbf{freeman}\orcidicon{0009-0004-0913-7297},
+  \textbf{12gg}\orcidicon{0009-0001-2046-7703},\\[3pt]
+  \textbf{YAN SANG}\orcidicon{0009-0001-8935-8572},
+  \textbf{JKLORI}\orcidicon{0009-0003-8860-3972},
+  \textbf{zorda}\orcidicon{0009-0003-7762-847X},
+  and \textbf{Jasm1ne}\orcidicon{0009-0002-4589-3749}
+  \\[6pt]
+  \small Litang Academic Club ({\cjkfont 理塘学术俱乐部})\\[2pt]
+  \small \href{https://github.com/h1neolzr7f/locally-weakly-contractible-disproof}{\code{github.com/h1neolzr7f/locally-weakly-contractible-disproof}}
+}
+
+\date{December 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $f : X \to Y$ be a proper continuous map between Hausdorff, paracompact, locally weakly contractible topological spaces. MathOverflow Question~447546 (posed by \code{user42024} in May~2023 and formalized in Lean~4 by \code{@AndrewG179} as \code{OMA.S_mo_447546.main}) asks whether every point $y \in Y$ admits a neighborhood base of open sets $U \ni y$ whose preimages $f^{-1}(U)$ have the same weak homotopy type as the fiber $f^{-1}(\{y\})$. We present a completely self-contained, elementary, and formally verified disproof (\code{OMA.disproof}) in Lean~4 using the compact unit interval $X = [0,1]$, the real line $Y = \R$, the proper continuous map
+\[
+  f(t) = t\bigl(\sin^2(1/t) + t\bigr) \quad (t > 0), \qquad f(0) = 0,
+\]
+and the basepoint $y = 0$ inside $V = (-1/100,\, 1/100)$. Both $[0,1]$ and $\R$ are locally convex---hence Hausdorff, paracompact, and locally weakly contractible---and the zero fiber is the single contractible point $f^{-1}(\{0\}) = \{0\}$ ($|\pi_0| = 1$). Nevertheless, for \emph{every} open neighborhood $U \ni 0$ contained in $(-1/100,\, 1/100)$, taking $r = \sup\{t \ge 0 \mid [0,t) \subseteq U\} \in (0, 1/100]$ and $k = \lfloor 1/(\pi\sqrt{r})\rfloor + 1$ produces points $y_k = \frac{1}{(k+1/2)\pi} < x_k = \frac{1}{k\pi}$ satisfying $f(x_k) = x_k^2 < r < y_k < f(y_k)$. The Intermediate Value Theorem isolates a barrier point $z \in (y_k, x_k)$ with $f(z) = r \notin U$ separating $0$ from $x_k$ in $f^{-1}(U)$, proving $|\pi_0(f^{-1}(U))| \ge 2$ and ruling out any zigzag of weak homotopy equivalences between $f^{-1}(U)$ and $f^{-1}(\{0\})$. Moreover, an exact critical-point census shows that $|\pi_0(f^{-1}((-\varepsilon,\varepsilon)))|$ diverges asymptotically as $\frac{1}{\pi\varepsilon} - \frac{1}{\pi\sqrt{\varepsilon}}$ as $\varepsilon \to 0^+$ (from $29$ components at $\varepsilon = 10^{-2}$ to $6{,}322$ components at $\varepsilon = 5\times 10^{-5}$). The $378$-line ($16{,}322$-byte) Lean~\code{v4.33.1} + Mathlib formalization ($11$ theorems/lemmas, $3$ definitions/abbreviations; zero \code{sorry}, zero \code{axiom}, zero \code{native_decide}) is independently cross-checked in $0.46\text{ s}$ via $60$-digit \code{Decimal} and exact rational Machin-enclosure arithmetic in Python across $100$ thresholds $r \in [10^{-10}, 10^{-2}]$, $12$ component-census radii, and $20$ non-interval open neighborhoods.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Proper maps; Locally weakly contractible spaces; Weak homotopy equivalence; Path components; Intermediate Value Theorem; Tame topology; Lean~4; Formal verification.\\
+\noindent\textbf{MSC 2020:} 55P10 (Primary); 54C10, 54D05, 68V15 (Secondary).
+
+\section{Introduction}
+\label{sec:intro}
+
+A central geometric question in algebraic topology, differential topology, and singularity theory is to what extent the topology of a fiber $f^{-1}(\{y\})$ of a proper continuous map $f : X \to Y$ controls the topology of small tubular preimages $f^{-1}(U)$ as $U$ shrinks around $y \in Y$~\cite{bourbaki1995general,hatcher2002algebraic,spanier1966algebraic}. In classical smooth and algebraic settings, strong local rigidity holds:
+\begin{itemize}
+  \item By Ehresmann's fibration lemma, a proper surjective submersion between smooth manifolds is a locally trivial fiber bundle, so $f^{-1}(U) \cong U \times f^{-1}(\{y\})$ is homotopy equivalent to $f^{-1}(\{y\})$ for every contractible open neighborhood $U \ni y$.
+  \item Even in the presence of singularities, Thom's first isotopy lemma~\cite{thom1969ensembles,mather2012notes} ensures that a proper Whitney-stratified map is locally topologically trivial along each stratum; likewise, Hardt's local-triviality theorem~\cite{hardt1980semi} and its generalization to o-minimal structures~\cite{vandendries1998tame} guarantee that for definable proper maps, sufficiently small neighborhoods $U$ of $y$ have preimages $f^{-1}(U)$ that deformation retract onto the fiber $f^{-1}(\{y\})$.
+\end{itemize}
+
+In May~2023, MathOverflow Question~447546~\cite{mo447546} (posed by \code{user42024}) asked whether purely point-set and local-homotopy assumptions on the ambient spaces $X$ and $Y$---with \emph{no} smoothness, stratification, or tameness restriction on the proper map $f$---suffice to recover weak homotopy equivalence between $f^{-1}(U)$ and $f^{-1}(\{y\})$:
+\begin{quote}
+\emph{Let $\pi : X \to Y$ be a proper map between paracompact, Hausdorff, locally weakly contractible topological spaces. Does every $y \in Y$ admit a neighborhood base of open sets $U \ni y$ such that $\pi^{-1}(U)$ is weakly homotopy equivalent to $\pi^{-1}(\{y\})$?}
+\end{quote}
+The question received zero formal answers on MathOverflow. In comments, Connor Malin conjectured that a Peano space-filling curve $[0,1] \to [0,1]^2$ might yield a counterexample, while John Wiltshire-Gordon highlighted o-minimal definable maps and Whitney stratifications as the natural positive regime. The question was subsequently formalized in Lean~4 by \code{@AndrewG179} as \code{OMA.S_mo_447546.main} in \code{lefttosolve2/open-math-agents}.
+
+In this paper, we give a completely self-contained, elementary, and fully machine-checked disproof of \code{OMA.S_mo_447546.main} inside the Lean~4 kernel~\cite{moura2021lean4,mathlib2020lean}.
+
+\begin{theorem}[Main Theorem, \code{OMA.disproof}]
+\label{thm:main}
+Let $X = [0,1] \subset \R$ and $Y = \R$ carry their standard Euclidean topologies, and define $f : [0,1] \to \R$ by
+\begin{equation}
+  \label{eq:f-def}
+  f(t) = \begin{cases}
+    t\bigl(\sin^2(1/t) + t\bigr), & t \in (0, 1],\\
+    0, & t = 0.
+  \end{cases}
+\end{equation}
+Then:
+\begin{enumerate}
+  \item $X = [0,1]$ and $Y = \R$ are Hausdorff, paracompact, and locally weakly contractible;
+  \item $f : [0,1] \to \R$ is continuous and proper;
+  \item the fiber over $0$ is the singleton $f^{-1}(\{0\}) = \{0\}$, so $\pi_0(f^{-1}(\{0\}))$ is a subsingleton;
+  \item for every open neighborhood $U \subseteq \R$ with $0 \in U \subseteq (-1/100,\, 1/100)$, the preimage $f^{-1}(U)$ has at least two distinct path components ($\neg\,\mathrm{Subsingleton}(\pi_0(f^{-1}(U)))$);
+  \item consequently, $f^{-1}(U)$ cannot have the same weak homotopy type as $f^{-1}(\{0\})$ for any open neighborhood $U \ni 0$ contained in $(-1/100,\, 1/100)$, and \code{OMA.S_mo_447546.main} is false.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Sharpness: Dimension, Singleton Contractible Fiber, and Tame-Topology Boundary]
+\label{rem:sharpness}
+Three structural features make the counterexample~\eqref{eq:f-def} remarkably sharp compared with alternative constructions:
+\begin{enumerate}
+  \item \textbf{Minimal dimension $(1 \to 1)$ and maximal regularity of $X, Y$:} Unlike a Peano space-filling curve $[0,1] \to [0,1]^2$ (which maps into dimension~$2$ and is nowhere differentiable), our counterexample acts between $1$-dimensional Euclidean spaces---a compact $1$-manifold with boundary $[0,1]$ and the smooth $1$-manifold $\R$. Both spaces are metrizable, second-countable, separable, and \emph{locally strongly contractible} (every open ball is convex), while $f$ is $C^\infty$ on $(0,1]$ and continuous on $[0,1]$.
+  \item \textbf{Contractible singleton fiber vs.\ pathological fibers:} An alternative strategy (noted independently in an unmerged GitHub pull request using the distance function $d(\cdot, C) : \R \to \R$ to a Cantor set $C \subset \R$) exploits a \emph{pathological fiber}: $f^{-1}(\{0\}) = C$ has uncountably many path components ($|\pi_0(C)| = \mathfrak{c}$), whereas every open subset of $\R$ has at most countably many components ($|\pi_0(f^{-1}(U))| \le \aleph_0$). That mechanism leaves open whether assuming every fiber is a compact manifold, a finite CW complex, or even a single contractible point rescues the conjecture. Our map~\eqref{eq:f-def} refutes even that strengthened hypothesis: the fiber $f^{-1}(\{0\}) = \{0\}$ is a single point, yet $f^{-1}(U)$ breaks into multiple path components (indeed $|\pi_0(f^{-1}((-\varepsilon,\varepsilon)))| \sim \frac{1}{\pi\varepsilon} \to \infty$ as $\varepsilon \to 0^+$).
+  \item \textbf{Smooth $C^\infty$ strengthening vs.\ o-minimal tameness:} Even global $C^\infty$-smoothness on $[0,1]$ does \emph{not} suffice to restore local fiber weak homotopy equivalence! Replacing the linear envelope $t$ in~\eqref{eq:f-def} by the flat bump $e^{-1/t}$ yields $g(t) = e^{-1/t}(\sin^2(1/t) + e^{-1/t})$ ($g(0)=0$), which is $C^\infty$ on all of $[0,1]$ (with $g^{(m)}(0) = 0$ for every $m \ge 0$), has $g^{-1}(\{0\}) = \{0\}$, and still satisfies $g(x_k) = e^{-2k\pi} < r < e^{-(k+1/2)\pi} < g(y_k)$ for all $r < e^{-3\pi} \approx 8.07\times 10^{-5}$ with $k = \lfloor \frac{1}{2\pi}\ln(1/r)\rfloor + 1$. Thus the true dividing line is not differentiability or local contractibility, but \emph{tameness} (finiteness of topological oscillation, as in real-analytic, semi-algebraic, or o-minimal maps~\cite{hardt1980semi,vandendries1998tame}).
+\end{enumerate}
+\end{remark}
+
+\section{Formal Problem Statement and Weak Homotopy Framework}
+\label{sec:statement}
+
+\subsection{The Verbatim Lean~4 Statement \texorpdfstring{\code{OMA.S_mo_447546.main}}{OMA.S\_mo\_447546.main}}
+
+The upstream file \code{OMAStatements/S_mo_447546.lean} ($43$ lines, $1{,}900$ bytes, formalized by \code{@AndrewG179}) sets up weak homotopy equivalence directly in terms of Mathlib's zeroth homotopy set \code{ZerothHomotopy} ($\pi_0$) and higher homotopy groups $\pi_n(X, x)$ (built as quotients of continuous $n$-cube loops $\Omega^{\mathrm{Fin}\,n}(X, x)$ modulo boundary-relative homotopy).
+
+Specifically, for any continuous map $f \in C(X, Y)$ between topological spaces:
+\begin{itemize}
+  \item \code{pathMap} induces the map $\pi_0(f) : \mathrm{ZerothHomotopy}\,X \to \mathrm{ZerothHomotopy}\,Y$ sending $[x] \mapsto [f(x)]$, well-defined because a path $\gamma$ from $x_0$ to $x_1$ composes with $f$ to a path $f \circ \gamma$ from $f(x_0)$ to $f(x_1)$.
+  \item \code{loopMap} sends a based $n$-loop $p \in \Omega^{\mathrm{Fin}\,n}(X, x)$ to $f \circ p \in \Omega^{\mathrm{Fin}\,n}(Y, f(x))$, and \code{higherMap} passes to homotopy classes $\pi_n(f, x) : \pi_n(X, x) \to \pi_n(Y, f(x))$.
+  \item \code{weakComparison} asserts the existence of a single weak homotopy equivalence $X \to Y$:
+  \begin{align*}
+    \mathrm{weakComparison}(X, Y) \;\;:\!\!\iff\;\;
+    \exists f \in C(X, Y),\;\;
+    &\mathrm{Bijective}(\pi_0(f)) \\
+    &\land\; \forall n > 0,\;\forall x \in X,\;\mathrm{Bijective}(\pi_n(f, x)).
+  \end{align*}
+  \item Because weak homotopy equivalence is not symmetric on arbitrary topological spaces without CW approximation, \code{sameWeakType} is defined as the equivalence relation generated by \code{weakComparison} in \code{TopCat}:
+  \[
+    \mathrm{sameWeakType}(X, Y) \;\;:\!\!\iff\;\; \mathrm{Relation.EqvGen}\;\mathrm{weakComparison}\;X\;Y,
+  \]
+  capturing arbitrary finite zigzags $X \leftarrow Z_1 \to Z_2 \leftarrow \cdots \to Y$ of weak homotopy equivalences.
+  \item A space $X$ is \emph{locally weakly contractible} (\code{locallyWeaklyContractible}) if every open neighborhood $V \ni x$ contains an open neighborhood $U \ni x$ with $U \subseteq V$ satisfying
+  \[
+    \mathrm{sameWeakType}\bigl(\TopCat.\mathrm{of}\,U,\; \TopCat.\mathrm{of}\,\mathrm{Unit}\bigr).
+  \]
+\end{itemize}
+
+The target theorem \code{OMA.S_mo_447546.main} then states:
+\begin{align*}
+  &\forall (X\,Y : \mathrm{Type})\,[\mathrm{TopologicalSpace}\,X]\,[\mathrm{TopologicalSpace}\,Y]\,[\mathrm{T2Space}\,X]\,[\mathrm{T2Space}\,Y] \\
+  &\quad [\mathrm{ParacompactSpace}\,X]\,[\mathrm{ParacompactSpace}\,Y], \\
+  &\quad \mathrm{locallyWeaklyContractible}\,X \to \mathrm{locallyWeaklyContractible}\,Y \to \\
+  &\quad \forall (f : X \to Y),\;\mathrm{IsProperMap}\,f \to \forall (y : Y)\,(V : \mathrm{Set}\,Y),\;\mathrm{IsOpen}\,V \to y \in V \to \\
+  &\quad \exists U : \mathrm{Set}\,Y,\;\mathrm{IsOpen}\,U \land y \in U \land U \subseteq V \land
+    \mathrm{sameWeakType}\bigl(\TopCat.\mathrm{of}(f^{-1}(U)),\; \TopCat.\mathrm{of}(f^{-1}(\{y\}))\bigr).
+\end{align*}
+Our main theorem \code{OMA.disproof} proves $\neg\,(\text{\code{type_of\%}}\;\text{\code{@OMA.S_mo_447546.main}})$.
+
+\subsection{Zigzag Invariance of Path-Connectedness and Weak Contractibility Criterion}
+
+Because \code{sameWeakType} allows arbitrary zigzags of weak equivalences in both directions, we first establish two foundational lemmas in \code{MO447546Proof}.
+
+\begin{lemma}[Zigzag Invariance of $\pi_0$-Subsingletonhood, \code{subsingleton_zeroth_of_sameWeakType}]
+\label{lem:subsingleton-zigzag}
+If $A, B \in \TopCat$ satisfy $\mathrm{sameWeakType}(A, B)$, then
+\[
+  \mathrm{Subsingleton}(\pi_0(A)) \iff \mathrm{Subsingleton}(\pi_0(B)).
+\]
+\end{lemma}
+
+\begin{proof}
+We proceed by structural induction on the equivalence-closure derivation \code{Relation.EqvGen} of $\mathrm{sameWeakType}(A, B)$:
+\begin{itemize}
+  \item \emph{Base generator (\code{rel}):} Suppose $f \in C(X, Y)$ is a weak homotopy equivalence, so $\pi_0(f) : \pi_0(X) \to \pi_0(Y)$ is bijective. If $\pi_0(X)$ is a subsingleton, then for any $a, b \in \pi_0(Y)$, surjectivity yields $a_0, b_0 \in \pi_0(X)$ with $\pi_0(f)(a_0) = a$ and $\pi_0(f)(b_0) = b$; since $a_0 = b_0$, applying $\pi_0(f)$ gives $a = b$. Conversely, if $\pi_0(Y)$ is a subsingleton, then for any $a, b \in \pi_0(X)$ we have $\pi_0(f)(a) = \pi_0(f)(b)$, and injectivity of $\pi_0(f)$ yields $a = b$.
+  \item \emph{Reflexivity, symmetry, transitivity (\code{refl}, \code{symm}, \code{trans}):} Immediate from reflexivity, symmetry, and transitivity of logical equivalence $\iff$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{lemma}[Sufficient Criterion for Weak Contractibility, \code{weakComparison_unit_of_subsingleton}]
+\label{lem:weak-unit}
+Let $A$ be a nonempty topological space such that $\pi_0(A)$ is a subsingleton and $\pi_n(A, x)$ is a subsingleton for all $n \in \N$ and $x \in A$. Then $\mathrm{sameWeakType}(\TopCat.\mathrm{of}\,A,\, \TopCat.\mathrm{of}\,\mathrm{Unit})$.
+\end{lemma}
+
+\begin{proof}
+Consider the unique constant continuous map $c : A \to \mathrm{Unit}$, $c(a) = ()$. We show that $c$ witnesses $\mathrm{weakComparison}(\TopCat.\mathrm{of}\,A,\, \TopCat.\mathrm{of}\,\mathrm{Unit})$ (a single-step generator of \code{sameWeakType}):
+\begin{enumerate}
+  \item \emph{Bijectivity on $\pi_0$:} Injectivity of $\pi_0(c)$ is trivial since $\pi_0(A)$ is a subsingleton. For surjectivity, pick $a_0 \in A$ (using nonemptiness of $A$). Because $\mathrm{Unit}$ is itself a subsingleton, any two elements of $\pi_0(\mathrm{Unit})$ are represented by equal points of $\mathrm{Unit}$ and hence coincide; thus $\pi_0(c)([a_0]) = y$ for every $y \in \pi_0(\mathrm{Unit})$.
+  \item \emph{Bijectivity on $\pi_n$ ($n > 0$, $x \in A$):} Since $\pi_n(A, x)$ is a subsingleton, $\pi_n(c, x)$ is automatically injective. Likewise, any two $n$-loops $f, g \in \Omega^{\mathrm{Fin}\,n}(\mathrm{Unit}, ())$ are equal pointwise by \code{GenLoop.ext} and subsingletonhood of $\mathrm{Unit}$, so $\pi_n(\mathrm{Unit}, ())$ is a subsingleton and $\pi_n(c, x)([\mathrm{const}])$ hits every element. \qedhere
+\end{enumerate}
+\end{proof}
+
+\section{Local Weak Contractibility of \texorpdfstring{$\R$}{R} and \texorpdfstring{$[0,1]$}{[0,1]}}
+\label{sec:lwc}
+
+Both $X = [0,1]$ and $Y = \R$ automatically carry \code{T2Space} and \code{ParacompactSpace} instances in Mathlib (as metric spaces, and $[0,1]$ is compact). To certify \code{locallyWeaklyContractible} cleanly without needing heavy homotopy-equivalence APIs, \code{mo-447546.lean} uses Lemma~\ref{lem:weak-unit} together with explicit straight-line convex contractions.
+
+\begin{proposition}[Weak Contractibility of Convex Subsets of $\R$, \code{sameWeakType_convex_real}]
+\label{prop:convex-real}
+Every nonempty convex subset $S \subseteq \R$ satisfies $\mathrm{sameWeakType}(\TopCat.\mathrm{of}\,S,\, \TopCat.\mathrm{of}\,\mathrm{Unit})$.
+\end{proposition}
+
+\begin{proof}
+We apply Lemma~\ref{lem:weak-unit} to the nonempty subspace $S$:
+\begin{itemize}
+  \item \emph{$\pi_0(S)$ is a subsingleton:} Given $a, b \in S$, convexity ensures $(1 - t)a + tb \in S$ for every $t \in [0,1]$, defining a continuous path $\gamma : [0,1] \to S$ from $a$ to $b$ (\code{fun_prop}), so $[a] = [b]$ in $\pi_0(S)$.
+  \item \emph{$\pi_n(S, x)$ is a subsingleton for all $n \in \N$ and $x \in S$:} For every $n$-loop $h \in \Omega^{\mathrm{Fin}\,n}(S, x)$, the straight-line homotopy $H : [0,1] \times [0,1]^n \to S$ defined by
+  \[
+    H(t, u) = (1 - t)\,h(u) + t\,x
+  \]
+  lands in $S$ by convexity, is continuous by \code{fun_prop}, satisfies $H(0, u) = h(u)$ and $H(1, u) = x$, and fixes the boundary $\partial [0,1]^n$: whenever $u \in \partial[0,1]^n$, we have $h(u) = x$ by \code{GenLoop.boundary}, whence
+  \[
+    H(t, u) = (1 - t)\,x + t\,x = x.
+  \]
+  Thus every $h$ is homotopic relative to $\partial[0,1]^n$ to the constant loop at $x$, so any two classes $[f], [g] \in \pi_n(S, x)$ are equal by transitivity and symmetry. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{corollary}[Local Weak Contractibility of $\R$ and {$[0,1]$}]
+\label{cor:lwc-both}
+Both $\R$ (\code{locallyWeaklyContractible_real}) and $X = [0,1]$ (\code{locallyWeaklyContractible_I01}) are locally weakly contractible.
+\end{corollary}
+
+\begin{proof}
+For $\R$: given $y \in V$ with $V$ open, there exists $\varepsilon > 0$ such that the open ball $B(y, \varepsilon) \subseteq V$. Since $B(y, \varepsilon)$ is open, contains $y$, and is convex (\code{convex_ball}), Proposition~\ref{prop:convex-real} gives $\mathrm{sameWeakType}(\TopCat.\mathrm{of}\,B(y,\varepsilon),\, \TopCat.\mathrm{of}\,\mathrm{Unit})$.
+
+For $X = [0,1]$ (abbreviated \code{I01}): given $x \in V \subseteq [0,1]$ with $V$ open in the subspace metric, there exists $\varepsilon > 0$ such that the subspace ball $U = B_X(x, \varepsilon) = \{u \in [0,1] : |u - x| < \varepsilon\} \subseteq V$. Both $[0,1]$ (\code{convex_Icc}) and the ambient ball $B_\R(x, \varepsilon)$ (\code{convex_ball}) are convex in $\R$, so any convex combination $s a + t b$ ($s, t \ge 0$, $s + t = 1$) of points $a, b \in U$ lies simultaneously in $[0,1]$ and in $B_\R(x, \varepsilon)$, hence in $U$. Repeating the straight-line path and boundary-fixing loop contraction of Proposition~\ref{prop:convex-real} inside the double subtype $U \subseteq [0,1] \subseteq \R$ yields
+\[
+  \mathrm{sameWeakType}\bigl(\TopCat.\mathrm{of}\,U,\; \TopCat.\mathrm{of}\,\mathrm{Unit}\bigr)
+\]
+by Lemma~\ref{lem:weak-unit}.
+\end{proof}
+
+\section{The Oscillatory Proper Map \texorpdfstring{$f(t) = t(\sin^2(1/t) + t)$}{f(t) = t(sin\^{}2(1/t) + t)}}
+\label{sec:map}
+
+In Lean~4, division by zero satisfies $1 / 0 = 0$ in $\R$, so the single total formula
+\[
+  \mathrm{fReal}(t) := t\bigl(\sin^2(1/t) + t\bigr)
+\]
+automatically evaluates to $\mathrm{fReal}(0) = 0$ without a piecewise branch! We restrict \code{fReal} to $X = [0,1]$ as $\mathrm{fMap}(x) := \mathrm{fReal}(x.1)$.
+
+\begin{proposition}[Continuity and Properness]
+\label{prop:cont-proper}
+The map \code{fReal} ($:\R \to \R$) is continuous everywhere (\code{continuous_fReal}); consequently its restriction \code{fMap} ($:[0,1] \to \R$) is continuous (\code{continuous_fMap}) and proper (\code{isProperMap_fMap}).
+\end{proposition}
+
+\begin{proof}
+We check continuity of \code{fReal} at every $t \in \R$:
+\begin{itemize}
+  \item \emph{Case $t \neq 0$:} The function $t \mapsto t(\sin^2(1/t) + t)$ is a composition and arithmetic combination of continuous functions away from $0$, hence continuous at $t$.
+  \item \emph{Case $t = 0$:} Given $\varepsilon > 0$, set $\delta = \min(\varepsilon / 2,\, 1) > 0$. For any $x \in \R$ with $|x| < \delta$, we have $|x| < 1$ and $|x| < \varepsilon / 2$. Since $0 \le \sin^2(1/x) \le 1$ and $-1 \le x \le 1$, we obtain $|\sin^2(1/x) + x| \le 2$, whence
+  \[
+    |\mathrm{fReal}(x) - \mathrm{fReal}(0)| = |x|\cdot |\sin^2(1/x) + x| \le 2|x| < \varepsilon.
+  \]
+\end{itemize}
+Restricting to the subtype $[0,1]$ preserves continuity (\code{continuous_fMap}). Finally, every continuous map from a compact space ($[0,1]$) to a Hausdorff space ($\R$) is proper in Mathlib (\code{Continuous.isProperMap}), establishing \code{isProperMap_fMap}.
+\end{proof}
+
+\begin{proposition}[Envelope Bounds and Singleton Zero Fiber, \code{preimage_zero_subsingleton}]
+\label{prop:zero-fiber}
+For every $t \in [0,1]$,
+\begin{equation}
+  \label{eq:envelope}
+  t^2 \le f(t) \le t(1 + t).
+\end{equation}
+In particular, $f(t) > 0$ for every $t \in (0,1]$, so $f^{-1}(\{0\}) = \{0\}$ is a subsingleton (and hence $\pi_0(f^{-1}(\{0\}))$ is a subsingleton).
+\end{proposition}
+
+\begin{proof}
+Since $0 \le \sin^2(1/t) \le 1$ and $t \ge 0$ on $[0,1]$, multiplying $t \le \sin^2(1/t) + t \le 1 + t$ by $t$ yields~\eqref{eq:envelope}. If $u \in [0,1]$ satisfies $f(u) = 0$ and $u \neq 0$, then $u > 0$, so $\sin^2(1/u) + u \ge u > 0$ and $f(u) = u(\sin^2(1/u) + u) > 0$, contradicting $f(u) = 0$. Therefore every element of $f^{-1}(\{0\})$ equals $0$, making $f^{-1}(\{0\})$---and hence its quotient $\pi_0(f^{-1}(\{0\}))$---a subsingleton.
+\end{proof}
+
+The geometric reason $f$ breaks local fiber homotopy equivalence is visible immediately from the envelope~\eqref{eq:envelope}, illustrated in Figure~\ref{fig:oscillation}:
+\begin{itemize}
+  \item Along the \emph{troughs} $x_k = \frac{1}{k\pi}$ ($k \ge 1$), $\sin(1/x_k) = \sin(k\pi) = 0$, so $f(x_k) = x_k^2$ touches the quadratic lower envelope $t^2$.
+  \item Along the \emph{peaks} $y_k = \frac{1}{(k + 1/2)\pi}$ ($k \ge 1$), $\sin^2(1/y_k) = \sin^2(k\pi + \pi/2) = 1$, so $f(y_k) = y_k(1 + y_k) > y_k$ touches the linear-plus-quadratic upper envelope $t(1+t)$.
+\end{itemize}
+Because the lower envelope $t^2$ vanishes \emph{quadratically} as $t \to 0^+$ while the upper envelope $t(1+t)$ vanishes only \emph{linearly}, any small horizontal threshold $y = r \ll 1$ slices through the oscillating wedge between $t = r$ and $t = \sqrt{r}$! Every trough $x_k$ inside the window $(r, \sqrt{r})$ dips below $r$, while every intervening peak $y_k$ spikes above $r$, shattering $f^{-1}(U)$ into separated islands.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=Stealth, scale=1.0]
+  % Coordinate scaling: x_plot = 32 * t (for t in [0, 0.34] -> [0, 10.88]), y_plot = 14 * y (for y in [0, 0.36] -> [0, 5.04])
+  \def\sx{32.0}
+  \def\sy{14.0}
+  \def\rval{0.08} % Visual illustrative threshold r = 0.08 (showing k=2 trough x_2 ~ 0.159, peak y_2 ~ 0.127, barrier z)
+
+  % Shaded band y in [0, r]
+  \fill[blue!7] (0,0) rectangle (10.9, {\sy*\rval});
+
+  % Shaded preimage components on x-axis for r = 0.08:
+  % Root component [0, ~0.073], Island k=3 around x_3=0.106 [~0.097, ~0.114], Island k=2 around x_2=0.159 [~0.149, ~0.168]
+  \fill[teal!28] (0,-0.22) rectangle ({0.0728*\sx}, 0);
+  \fill[teal!28] ({0.0968*\sx},-0.22) rectangle ({0.1145*\sx}, 0);
+  \fill[teal!28] ({0.1485*\sx},-0.22) rectangle ({0.1695*\sx}, 0);
+
+  % Axes
+  \draw[->, thick] (-0.2, 0) -- (11.2, 0) node[right, font=\small] {$t \in [0,1]$};
+  \draw[->, thick] (0, -0.35) -- (0, 5.3) node[above, font=\small] {$y = f(t)$};
+
+  % Horizontal threshold y = r
+  \draw[red!75!black, thick, dashed] (0, {\sy*\rval}) -- (10.9, {\sy*\rval});
+  \node[left, red!75!black, font=\small] at (0, {\sy*\rval}) {$r = \sup S \notin U$};
+  \node[right, blue!55!black, font=\scriptsize] at (9.15, {0.42*\sy*\rval}) {$[0, r) \subseteq U$};
+
+  % Upper envelope y = t*(1+t)
+  \draw[orange!80!black, dashed, thick, domain=0:0.285, samples=80]
+    plot ({\sx*\x}, {\sy*(\x*(1+\x))});
+  \node[orange!75!black, font=\scriptsize, anchor=east] at ({0.242*\sx}, {0.345*\sy}) {Upper envelope $t(1+t)$};
+
+  % Lower envelope y = t^2
+  \draw[teal!70!black, dashed, thick, domain=0:0.335, samples=80]
+    plot ({\sx*\x}, {\sy*(\x*\x)});
+  \node[teal!70!black, font=\scriptsize, anchor=west] at ({0.295*\sx}, {0.068*\sy}) {Lower envelope $t^2$};
+
+  % Plot f(t) = t*(sin^2(1/t) + t) in high-resolution segments to preserve sharp peaks/troughs
+  % Segment 1: t in [0.06, 0.34]
+  \draw[blue!75!black, very thick, domain=0.062:0.335, samples=420]
+    plot ({\sx*\x}, {\sy*(\x*(sin(deg(1/\x))*sin(deg(1/\x)) + \x))});
+  % Segment 2: t in [0.02, 0.062] (dense rapid oscillations near 0)
+  \draw[blue!75!black, thick, domain=0.022:0.062, samples=260]
+    plot ({\sx*\x}, {\sy*(\x*(sin(deg(1/\x))*sin(deg(1/\x)) + \x))});
+  % Fill wedge near 0 for t in [0, 0.022]
+  \fill[blue!55!black, opacity=0.45] (0,0) -- ({0.022*\sx}, {\sy*(0.022*1.022)}) -- ({0.022*\sx}, {\sy*(0.022*0.022)}) -- cycle;
+
+  % Highlight key points for k = 2 (trough x_2 = 1/(2*pi) = 0.15915, peak y_2 = 1/(2.5*pi) = 0.12732)
+  % f(x_2) = 0.02533 < 0.08; f(y_2) = 0.14353 > 0.08; barrier z ~ 0.1485 with f(z) = 0.08
+  \def\xk{0.15915}
+  \def\fxk{0.02533}
+  \def\yk{0.12732}
+  \def\fyk{0.14353}
+  \def\zbar{0.14845}
+
+  % Vertical guidelines
+  \draw[gray!65, dotted, thick] ({\sx*\yk}, 0) -- ({\sx*\yk}, {\sy*\fyk});
+  \draw[gray!65, dotted, thick] ({\sx*\zbar}, 0) -- ({\sx*\zbar}, {\sy*\rval});
+  \draw[gray!65, dotted, thick] ({\sx*\xk}, 0) -- ({\sx*\xk}, {\sy*\fxk});
+
+  % Points on curve
+  \fill[teal!70!black] (0, 0) circle (2.3pt);
+  \fill[teal!70!black] ({\sx*\xk}, {\sy*\fxk}) circle (2.3pt);
+  \fill[orange!85!black] ({\sx*\yk}, {\sy*\fyk}) circle (2.3pt);
+  \fill[red!80!black] ({\sx*\zbar}, {\sy*\rval}) circle (2.6pt);
+
+  % Point labels
+  \node[below left, font=\scriptsize, teal!60!black] at (0, -0.05) {$0$};
+  \node[below, font=\scriptsize, orange!80!black] at ({\sx*\yk}, -0.24) {$y_k$};
+  \node[below, font=\scriptsize, red!80!black] at ({\sx*\zbar - 0.04}, -0.24) {$z$};
+  \node[below, font=\scriptsize, teal!60!black] at ({\sx*\xk + 0.08}, -0.24) {$x_k$};
+
+  % Clean non-overlapping callouts with leader arrows
+  \node[font=\scriptsize, orange!80!black, fill=white, fill opacity=0.92, text opacity=1, inner sep=1.5pt]
+    (peaklbl) at ({0.085*\sx}, {0.265*\sy}) {$f(y_k) = y_k(1+y_k) > r$};
+  \draw[->, orange!80!black, thin] (peaklbl.south east) -- ({\sx*\yk - 0.08}, {\sy*\fyk + 0.08});
+
+  \node[font=\scriptsize, red!80!black, fill=white, fill opacity=0.92, text opacity=1, inner sep=1.5pt]
+    (barlbl) at ({0.255*\sx}, {0.132*\sy}) {IVT barrier $f(z) = r$};
+  \draw[->, red!80!black, thin] (barlbl.west) -- ({\sx*\zbar + 0.12}, {\sy*\rval + 0.04});
+
+  \node[font=\scriptsize, teal!60!black, fill=white, fill opacity=0.92, text opacity=1, inner sep=1.5pt]
+    (troughlbl) at ({0.215*\sx}, {0.025*\sy}) {$f(x_k) = x_k^2 < r$};
+  \draw[->, teal!60!black, thin] (troughlbl.west) -- ({\sx*\xk + 0.10}, {\sy*\fxk});
+
+  % Underbraces showing disconnected components of f^{-1}(U)
+  \draw[decorate, decoration={brace, mirror, amplitude=3pt}, teal!70!black, thick]
+    (0.05, -0.68) -- ({0.0728*\sx}, -0.68) node[midway, below=3pt, font=\scriptsize] {Root comp.};
+  \draw[decorate, decoration={brace, mirror, amplitude=3pt}, teal!70!black, thick]
+    ({0.1485*\sx}, -0.68) -- ({0.1695*\sx}, -0.68) node[midway, below=3pt, font=\scriptsize, xshift=10pt] {Isolated island};
+
+  % Forbidden gap indicator cleanly below axis with non-overlapping label
+  \draw[<->, red!75!black, thick] ({0.1145*\sx}, -0.11) -- ({0.1485*\sx}, -0.11);
+  \node[font=\scriptsize, red!75!black, fill=white, inner sep=1pt] at ({0.108*\sx}, -1.25) {Gap $\notin f^{-1}(U)$};
+  \draw[->, red!75!black, thin] ({0.123*\sx}, -1.10) -- ({0.131*\sx}, -0.18);
+\end{tikzpicture}
+\caption{Geometric mechanism of the counterexample $f(t) = t(\sin^2(1/t) + t)$ on $[0,1]$ (shown here at illustrative threshold $r = 0.08$, index $k = 2$, for visual clarity; the Lean proof applies uniformly to every $r \in (0, 1/100]$). Because the trough envelope $t^2$ decays quadratically while the peak envelope $t(1+t)$ decays linearly, every small threshold $r = \sup S \notin U$ traps a trough $x_k = \frac{1}{k\pi}$ below $r$ behind a peak $y_k = \frac{1}{(k+1/2)\pi}$ above $r$. By the Intermediate Value Theorem, a barrier point $z \in (y_k, x_k)$ with $f(z) = r \notin U$ disconnects the isolated island around $x_k$ from the root component containing $0$.}
+\label{fig:oscillation}
+\end{figure}
+
+\section{The Supremum-Oscillation Barrier and Main Disproof}
+\label{sec:barrier}
+
+A subtle pitfall when refuting \code{OMA.S_mo_447546.main} is that an open neighborhood $U$ of $0$ inside $(-1/100,\, 1/100)$ need \emph{not} be an open interval $(-\varepsilon, \varepsilon)$: it can be an arbitrary open set containing $0$, possibly consisting of infinitely many disjoint open intervals accumulating toward $0$. The core theorem of \code{mo-447546.lean} handles \emph{every} open neighborhood $U \ni 0$ inside $(-1/100,\, 1/100)$ uniformly by extracting its rightmost contiguous reach from~$0$.
+
+\begin{theorem}[Disconnection of Small Open Preimages, \code{not_subsingleton_zeroth_preimage}]
+\label{thm:disconnection}
+Let $U \subseteq \R$ be an open set such that $0 \in U$ and $U \subseteq (-1/100,\, 1/100)$. Then $\pi_0(f^{-1}(U))$ is \emph{not} a subsingleton.
+\end{theorem}
+
+\begin{proof}
+We follow the three-step argument formalized in \code{lean/mo-447546.lean} (lines~196--356).
+
+\paragraph{Step 1: Extracting the supremum barrier $r \notin U$.}
+Define
+\[
+  S := \{t \in \R \mid 0 \le t \;\land\; [0, t) \subseteq U\}.
+\]
+Clearly $0 \in S$ (since $[0, 0) = \emptyset \subseteq U$), so $S$ is nonempty. Moreover, $S$ is bounded above by $1/100$: if $t > 1/100$ belonged to $S$, then $1/100 \in [0, t) \subseteq U \subseteq (-1/100,\, 1/100)$, impossible. Let $r := \sup S \in \R$. We verify four properties of $r$:
+\begin{enumerate}
+  \item $r > 0$: because $U$ is open and $0 \in U$, there exists $\delta > 0$ with $B(0, \delta) \subseteq U$, hence $[0, \delta) \subseteq U$, so $\delta \in S$ and $0 < \delta \le r$.
+  \item $r \le 1/100$: immediate from $1/100$ being an upper bound of $S$.
+  \item $[0, r) \subseteq U$: for any $a \in [0, r)$, the characterization of supremum gives $t \in S$ with $a < t$, whence $a \in [0, t) \subseteq U$.
+  \item $r \notin U$: suppose for contradiction that $r \in U$. By openness of $U$, there exists $\eta > 0$ with $B(r, \eta) \subseteq U$. Then every $a \in [0, r + \eta)$ satisfies either $a < r$ (so $a \in [0, r) \subseteq U$) or $r \le a < r + \eta$ (so $|a - r| < \eta$ and $a \in B(r, \eta) \subseteq U$). Thus $r + \eta \in S$, contradicting $r + \eta \le \sup S = r$.
+\end{enumerate}
+
+\paragraph{Step 2: Bracketing $r$ between a trough $x_k$ and a peak $y_k$.}
+Define the positive integer index and test points
+\begin{equation}
+  \label{eq:k-xk-yk}
+  k := \left\lfloor \frac{1}{\pi\sqrt{r}} \right\rfloor + 1 \in \N,
+  \qquad
+  x_k := \frac{1}{k\pi},
+  \qquad
+  y_k := \frac{1}{(k + 1/2)\pi}.
+\end{equation}
+Since $k \ge 1$ and $\pi > 3 > 1$, we have $0 < y_k < x_k \le \frac{1}{\pi} \le 1$.
+\begin{itemize}
+  \item \emph{Lower bracket $f(x_k) < r$:} Because $1/x_k = k\pi$, we have $\sin(1/x_k) = \sin(k\pi) = 0$ and thus $f(x_k) = x_k^2$. By definition of floor, $k > \frac{1}{\pi\sqrt{r}}$, which rearranges to $x_k = \frac{1}{k\pi} < \sqrt{r}$. Squaring gives
+  \[
+    f(x_k) = x_k^2 < (\sqrt{r})^2 = r.
+  \]
+  Since $f(x_k) = x_k^2 \ge 0$, it follows that $f(x_k) \in [0, r) \subseteq U$, hence $x_k \in f^{-1}(U)$.
+  \item \emph{Upper bracket $r < f(y_k)$:} Because $1/y_k = k\pi + \pi/2$, we have $\sin(1/y_k) = \cos(k\pi) = (-1)^k$, so $\sin^2(1/y_k) = 1$ and $f(y_k) = y_k(1 + y_k) > y_k$. On the other hand, $k \le \frac{1}{\pi\sqrt{r}} + 1$, $\sqrt{r} \le \sqrt{1/100} = 1/10$, and $\pi < 4$, yielding the explicit margin estimate
+  \begin{align}
+    \bigl((k + \tfrac{1}{2})\pi\bigr)\, r
+    &\le \left(\frac{1}{\sqrt{r}} + \frac{3}{2}\pi\right) r
+     = \sqrt{r} + \frac{3}{2}\pi r \nonumber\\
+    &\le \frac{1}{10} + \frac{3}{2}\cdot 4 \cdot \frac{1}{100}
+     = \frac{4}{25} = 0.16 < 1. \label{eq:margin}
+  \end{align}
+  Dividing by $(k + 1/2)\pi > 0$ gives $r < y_k < f(y_k)$.
+\end{itemize}
+
+\paragraph{Step 3: IVT barrier and path-component separation.}
+Since $y_k < x_k$, $f$ is continuous on $[y_k, x_k]$, and $r \in [f(x_k), f(y_k)]$, the Intermediate Value Theorem (\code{intermediate_value_Icc'}) yields $z \in [y_k, x_k]$ with $f(z) = r$. Moreover $z \ge y_k > 0$, and $z \neq x_k$ because $f(x_k) < r = f(z)$; thus $0 < z < x_k$.
+
+Now both $p_0 := 0$ and $p_x := x_k$ belong to $f^{-1}(U)$ (since $f(0) = 0 \in U$ and $f(x_k) \in [0, r) \subseteq U$). Suppose for contradiction that $\pi_0(f^{-1}(U))$ is a subsingleton. Then $[p_0] = [p_x]$ in $\pi_0(f^{-1}(U))$, so there exists a continuous path $\gamma : [0,1] \to f^{-1}(U)$ with $\gamma(0) = p_0$ and $\gamma(1) = p_x$. Define the continuous real function $g : \R \to \R$ by
+\[
+  g(t) := \bigl(\gamma(\mathrm{proj}_{[0,1]}(t))\bigr)_1,
+\]
+where $\mathrm{proj}_{[0,1]} : \R \to [0,1]$ is the canonical clamping projection (\code{Set.projIcc}). Then $g(0) = 0$, $g(1) = x_k$, and $z \in [0, x_k] = [g(0), g(1)]$. Applying the Intermediate Value Theorem (\code{intermediate_value_Icc}) to $g$ on $[0,1]$ produces $t \in [0,1]$ with $g(t) = z$, i.e., the point $\gamma(\mathrm{proj}_{[0,1]}(t)) \in f^{-1}(U)$ has coordinate~$z$. Hence $r = f(z) \in U$, contradicting $r \notin U$ from Step~1.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} (\code{OMA.disproof})]
+Suppose for contradiction that \code{OMA.S_mo_447546.main} holds. Instantiate it with $X = [0,1]$ (\code{I01}), $Y = \R$ (both Hausdorff, paracompact, and locally weakly contractible by Corollary~\ref{cor:lwc-both}), $f = \mathrm{fMap}$ (proper by Proposition~\ref{prop:cont-proper}), $y = 0$, and the open neighborhood $V = (-1/100,\, 1/100) \ni 0$. We obtain an open set $U \subseteq \R$ with $0 \in U \subseteq (-1/100,\, 1/100)$ and
+\[
+  \mathrm{sameWeakType}\bigl(\TopCat.\mathrm{of}(f^{-1}(U)),\; \TopCat.\mathrm{of}(f^{-1}(\{0\}))\bigr).
+\]
+By Proposition~\ref{prop:zero-fiber}, $f^{-1}(\{0\})$ is a subsingleton, so $\pi_0(f^{-1}(\{0\}))$ is a subsingleton. By Lemma~\ref{lem:subsingleton-zigzag}, $\pi_0(f^{-1}(U))$ must also be a subsingleton. This directly contradicts Theorem~\ref{thm:disconnection}. Therefore \code{OMA.S_mo_447546.main} is false.
+\end{proof}
+
+\subsection{Quantitative Refinement: Asymptotic Explosion of \texorpdfstring{$|\pi_0(f^{-1}((-\varepsilon,\varepsilon)))|$}{|pi\_0(f\^{}\{-1\}((-eps, eps)))|}}
+\label{sec:asymptotics}
+
+While Theorem~\ref{thm:disconnection} only needs $|\pi_0(f^{-1}(U))| \ge 2$ to refute weak homotopy equivalence with the singleton fiber $\{0\}$, the actual component count of $f^{-1}((-\varepsilon, \varepsilon))$ for open intervals $(-\varepsilon, \varepsilon)$ exhibits a striking divergence as $\varepsilon \to 0^+$.
+
+\begin{proposition}[Component Structure of Symmetric Interval Preimages]
+\label{prop:asymptotic-pi0}
+Differentiating~\eqref{eq:f-def} on $(0, 1]$ gives
+\[
+  f'(t) = \sin^2(1/t) - \frac{1}{t}\sin(2/t) + 2t.
+\]
+For every integer $k \ge 1$:
+\begin{enumerate}
+  \item On each interval $[x_k, y_{k-1}]$ (where $1/t \in [(k-1/2)\pi,\, k\pi]$ and $k \ge 2$), $\sin(2/t) \le 0$ and $\sin^2(1/t) + 2t > 0$, so $f'(t) > 0$ strictly.
+  \item Inside each interval $(y_k, x_k)$ (where $1/t \in (k\pi,\, (k+1/2)\pi)$), $f'(y_k) = 1 + 2y_k > 0$, $f'(x_k) = 2x_k > 0$, and at the harmonic midpoint $m_k = \frac{1}{(k+1/4)\pi}$ we have $f'(m_k) = \frac{1}{2} - (k + \frac{1}{4})\pi + 2m_k < 0$; hence $f$ attains a unique local maximum $t_{\max,k} \in (y_k, m_k)$ with $f(t_{\max,k}) = \frac{1}{(k+1/2)\pi} + O(k^{-2})$ and a unique local minimum $t_{\min,k} \in (m_k, x_k)$ with $f(t_{\min,k}) = \frac{1}{k^2\pi^2} + O(k^{-3})$.
+  \item Consequently, for every sufficiently small $\varepsilon > 0$, $f^{-1}((-\varepsilon, \varepsilon))$ consists of one root interval component $[0, t_*(\varepsilon))$ absorbing all oscillations with $k \ge k_{\mathrm{root}}(\varepsilon) \sim \frac{1}{\pi\varepsilon}$, together with $k_{\mathrm{root}}(\varepsilon) - k_{\min}(\varepsilon)$ isolated open-interval islands centered near $t_{\min,k}$ for $k_{\min}(\varepsilon) \le k \le k_{\mathrm{root}}(\varepsilon) - 1$, where $k_{\min}(\varepsilon) \sim \frac{1}{\pi\sqrt{\varepsilon}}$. Thus
+  \begin{equation}
+    \label{eq:pi0-asymp}
+    \bigl|\pi_0\bigl(f^{-1}((-\varepsilon, \varepsilon))\bigr)\bigr|
+    = 1 + \bigl(k_{\mathrm{root}}(\varepsilon) - k_{\min}(\varepsilon)\bigr)
+    \sim \frac{1}{\pi\varepsilon} - \frac{1}{\pi\sqrt{\varepsilon}}
+    \qquad (\varepsilon \to 0^+).
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+In Section~\ref{sec:verification}, our independent Python verifier confirms~\eqref{eq:pi0-asymp} numerically to four significant figures across $12$ radii, showing $|\pi_0(f^{-1}((-\varepsilon,\varepsilon)))|$ climbing from $2$ at $\varepsilon = 0.2$ and $29$ at $\varepsilon = 10^{-2}$ up to $6{,}322$ at $\varepsilon = 5 \times 10^{-5}$!
+
+\section{Formal Verification, Independent Audit, and Prior Art}
+\label{sec:verification}
+
+\subsection{Lean~4 Kernel Architecture and Hygiene}
+
+The entire disproof resides in a single self-contained Lean~4 file (\code{lean/mo-447546.lean}, $378$ lines, $16{,}322$ bytes) paired with the verbatim upstream statement (\code{lean/OMAStatements/S_mo_447546.lean}, $43$ lines, $1{,}900$ bytes), with cryptographic SHA-256 digests:
+\begin{align*}
+  \text{Proof SHA-256:} &\quad \texttt{\small 0993c9e6726e0509ca3cea41fa4b0333f25d8a2b242bf075cab5df4c53466e5f},\\
+  \text{Statement SHA-256:} &\quad \texttt{\small e266d4c07a50a3e42932fb8707e05af42609d6fd96c9b10af717910c3a57ca5d}.
+\end{align*}
+Verified under Lean~\code{v4.33.1}~\cite{moura2021lean4} and Mathlib~\cite{mathlib2020lean} (commit \code{0df444a3}) via \code{tools/check.sh} in \code{lefttosolve2/open-math-agents} (verdict: accepted), the formalization comprises $11$ theorems and lemmas, $3$ definitions and abbreviations (\code{I01}, \code{fReal}, \code{fMap}), and $0$ custom typeclass instances. Static hygiene audit confirms zero occurrences of \code{sorry}, \code{admit}, \code{axiom}, \code{native_decide}, \code{unsafe}, \code{extern}, \code{implemented_by}, \code{partial}, or \code{sorryAx}, depending exclusively on Lean~4's three standard foundational axioms (\code{propext}, \code{Classical.choice}, \code{Quot.sound}).
+
+Figure~\ref{fig:dag} depicts the four-pillar dependency architecture of \code{lean/mo-447546.lean}, and Table~\ref{tab:traceability} provides line-level traceability between every mathematical result in this paper and its exact machine-checked declaration.
+
+\begin{figure}[ht]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  >=Stealth,
+  box/.style={rectangle,rounded corners=3.5pt,draw=black!75,thick,align=center,font=\scriptsize,minimum height=10mm,inner xsep=6pt,inner ysep=4pt},
+  p1/.style={box,fill=blue!8,draw=blue!60!black,text width=4.9cm},
+  p2/.style={box,fill=teal!8,draw=teal!60!black,text width=4.4cm},
+  p3/.style={box,fill=orange!10,draw=orange!70!black,text width=4.8cm},
+  p4/.style={box,fill=purple!8,draw=purple!60!black,text width=4.9cm},
+  goal/.style={box,fill=red!10,draw=red!70!black,font=\scriptsize\bfseries,text width=9.6cm,minimum height=10.5mm},
+  arr/.style={->,thick,black!70}
+]
+  % Top row: 4 widely spaced non-overlapping pillars (centers separated by 5.8cm)
+  \node[p1] (unit) at (-8.8, 3.6) {\tcode{weakComparison_unit_of_subsingleton}\\Subsingleton $\pi_0,\pi_n \Rightarrow \mathrm{sameWeakType}\,A\,\mathrm{Unit}$};
+  \node[p2] (fdef) at (-3.1, 3.6) {\tcode{I01}, \tcode{fReal}, \tcode{fMap}\\$f(t) = t(\sin^2(1/t) + t)$ on $[0,1]$};
+  \node[p3] (zig)  at (2.7, 3.6)  {\tcode{subsingleton_zeroth_of_sameWeakType}\\Zigzag invariance of $\mathrm{Subsingleton}(\pi_0)$};
+  \node[p4] (sup)  at (8.6, 3.6)  {Supremum barrier $r = \sup S \in (0, 1/100]$\\$k = \lfloor 1/(\pi\sqrt{r})\rfloor + 1$, $x_k, y_k$};
+
+  % Middle row (generous vertical clearance for clean routed arrows)
+  \node[p1] (conv) at (-8.8, 1.55) {\tcode{sameWeakType_convex_real}\\ \tcode{locallyWeaklyContractible_real}\\ \tcode{locallyWeaklyContractible_I01}};
+  \node[p2] (prop) at (-3.1, 1.55) {\tcode{continuous_fReal}, \tcode{continuous_fMap}\\ \tcode{isProperMap_fMap}};
+  \node[p3] (fib)  at (2.7, 1.55)  {\tcode{preimage_zero_subsingleton}\\$f^{-1}(\{0\}) = \{0\} \Rightarrow \mathrm{Subsingleton}(\pi_0)$};
+  \node[p4] (ivt)  at (8.6, 1.55)  {\tcode{not_subsingleton_zeroth_preimage}\\IVT barrier $f(z) = r \notin U$ separates $0, x_k$};
+
+  % Final goal
+  \node[goal] (disproof) at (0, -0.85) {\tcode{OMA.disproof} : $\neg\,\text{\tcode{OMA.S_mo_447546.main}}$\\Instantiates $X=[0,1]$, $Y=\R$, $f=\text{\tcode{fMap}}$, $y=0$, $V=(-1/100,\,1/100)$};
+
+  % Vertical pillar arrows
+  \draw[arr] (unit) -- (conv);
+  \draw[arr] (fdef) -- (prop);
+  \draw[arr] (zig) -- (fib);
+  \draw[arr] (sup) -- (ivt);
+
+  % Clean cross-pillar arrows routed strictly in open corridors between rows
+  \draw[arr] ([xshift=0.9cm]fdef.south) -- ++(0,-0.38) -| ([xshift=-1.0cm]fib.north);
+  \draw[arr] ([xshift=0.9cm]prop.south) -- ++(0,-0.45) -| ([xshift=-1.4cm]ivt.south);
+
+  % Convergence into OMA.disproof
+  \draw[arr] (conv.south) |- (disproof.west);
+  \draw[arr] (prop.south) -- ++(0,-0.65) -| ([xshift=-2.0cm]disproof.north);
+  \draw[arr] (fib.south) -- ++(0,-0.65) -| ([xshift=2.0cm]disproof.north);
+  \draw[arr] (ivt.south) |- (disproof.east);
+\end{tikzpicture}%
+}
+\caption{Modular dependency graph of the $378$-line Lean~4 formalization \code{lean/mo-447546.lean}. Four self-contained topological pillars---local convex contractibility of $\R$ and $[0,1]$, continuity and properness of $f(t)=t(\sin^2(1/t)+t)$, zigzag invariance of $\pi_0$-subsingletonhood on the singleton zero fiber, and the supremum-IVT disconnection barrier---converge directly into \code{OMA.disproof}.}
+\label{fig:dag}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\caption{Exact traceability map from manuscript results to machine-checked declarations in \code{lean/mo-447546.lean} (all inside namespace \code{MO447546Proof}, except top-level \code{OMA.disproof}).}
+\label{tab:traceability}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Manuscript Result & Lean~4 Declaration & Line & Proof Method \\
+\midrule
+Lem.~\ref{lem:subsingleton-zigzag} ($\pi_0$ invariance) & \tcode{subsingleton_zeroth_of_sameWeakType} & 8 & Induction on \tcode{Relation.EqvGen} \\
+Lem.~\ref{lem:weak-unit} (Weak contractibility) & \tcode{weakComparison_unit_of_subsingleton} & 26 & Constant map $A \to \mathrm{Unit}$ \\
+Prop.~\ref{prop:convex-real} (Convex subsets) & \tcode{sameWeakType_convex_real} & 51 & Straight-line paths \& loop homotopies \\
+Cor.~\ref{cor:lwc-both} ($\R$ locally w.c.) & \tcode{locallyWeaklyContractible_real} & 83 & Convex metric balls $B(y, \varepsilon)$ \\
+Domain $[0,1]$ & \tcode{I01} (\tcode{abbrev}) & 89 & Subtype \tcode{Set.Icc} $(0 : \R)\, 1$ \\
+Cor.~\ref{cor:lwc-both} ($[0,1]$ locally w.c.) & \tcode{locallyWeaklyContractible_I01} & 91 & Intersecting convex balls with $[0,1]$ \\
+Map formula~\eqref{eq:f-def} & \tcode{fReal} (\tcode{noncomputable} \tcode{def}) & 141 & $t \mapsto t(\sin^2(1/t) + t)$ \\
+Prop.~\ref{prop:cont-proper} ($\mathrm{fReal}$ cont.) & \tcode{continuous_fReal} & 143 & $\delta = \min(\varepsilon/2, 1)$ at $0$; algebra off $0$ \\
+Restricted map & \tcode{fMap} (\tcode{noncomputable} \tcode{def}) & 173 & Restriction of \tcode{fReal} to \tcode{I01} \\
+Prop.~\ref{prop:cont-proper} ($\mathrm{fMap}$ cont.) & \tcode{continuous_fMap} & 175 & Composition with \tcode{Subtype.val} \\
+Prop.~\ref{prop:cont-proper} ($\mathrm{fMap}$ proper) & \tcode{isProperMap_fMap} & 178 & Compact $[0,1] \to$ Hausdorff $\R$ \\
+Prop.~\ref{prop:zero-fiber} (Zero fiber) & \tcode{preimage_zero_subsingleton} & 181 & Positivity $f(t) > 0$ for $t > 0$ \\
+Thm.~\ref{thm:disconnection} (Disconnection) & \tcode{not_subsingleton_zeroth_preimage} & 196 & Supremum $r = \sup S$, $(x_k, y_k)$, double IVT \\
+Thm.~\ref{thm:main} (Main disproof) & \tcode{OMA.disproof} & 360 & Contradiction on $\mathrm{Subsingleton}(\pi_0(f^{-1}(U)))$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Independent High-Precision and Exact-Interval Python Verification}
+
+To provide dual assurance sharing zero code with Lean~4, we implemented a standalone Python~3 verifier (\code{scripts/01_verify_artifact.py}) relying solely on the Python standard library (\code{fractions.Fraction} and $60$-digit \code{decimal.Decimal}). Running in $0.46\text{ s}$ total (results archived in \code{reports/verification_report.json}), it independently certifies static Lean hygiene alongside four analytic and topological checks:
+\begin{enumerate}
+  \item \textbf{Certified Machin $\pi$-enclosure, envelope, and continuity modulus ($0.004\text{ s}$):} Using alternating-series bounds on Machin's formula $\pi = 16\arctan(1/5) - 4\arctan(1/239)$ in exact \code{Fraction} arithmetic, the verifier encloses $\pi$ to width $1.84\times 10^{-35}$, certifying $3 < \pi < 4$ and the exact Lean denominator bound~\eqref{eq:margin} ($4/25 = 0.16 < 1$; tight value $0.147124$ at $r = 10^{-2}$). It checks $t^2 \le f(t) \le t(1+t)$, $|f(t)| \le 2|t|$, and $f(t) > 0$ across $10{,}000$ grid points on $(0,1]$ (plus $1{,}000$ negative points) and $500$ exact trough-peak pairs $(x_k, y_k)$ ($f(1) \approx 1.70807342$).
+  \item \textbf{60-digit replay of Lean's IVT barrier across $100$ thresholds ($0.375\text{ s}$):} Across $100$ thresholds $r \in [10^{-10}, 10^{-2}]$ spanning eight orders of magnitude, the verifier computes $k$, $x_k$, $y_k$, confirms $f(x_k) = x_k^2 < r < y_k < f(y_k)$ and $((k+1/2)\pi)r \le 0.141372 < 1$, and isolates the IVT barrier root $z \in (y_k, x_k)$ via $120$-step bisection to maximum residual $|f(z) - r| \le 9.92\times 10^{-39}$ (Table~\ref{tab:ivt}).
+  \item \textbf{Exact connected-component census of $f^{-1}((-\varepsilon, \varepsilon))$ ($0.008\text{ s}$):} Solving $f'(t) = 0$ on $(y_k, x_k)$ isolates the exact first local maximum ($t_{\max,1} \approx 0.21956293$, $f(t_{\max,1}) \approx 0.26234287$) and minimum ($t_{\min,1} \approx 0.30873855$, $f(t_{\min,1}) \approx 0.09823880$), and computes the exact component count $|\pi_0(f^{-1}((-\varepsilon, \varepsilon)))|$ across $12$ radii from $\varepsilon = 0.2$ down to $\varepsilon = 5\times 10^{-5}$ (Table~\ref{tab:census}). Every radius has $|\pi_0| \ge 2$, reaching $6{,}322$ components at $\varepsilon = 5\times 10^{-5}$ with asymptotic ratio $1.0001$ to $\frac{1}{\pi\varepsilon} - \frac{1}{\pi\sqrt{\varepsilon}}$.
+  \item \textbf{Non-interval open neighborhoods ($0.063\text{ s}$):} Verifies $20$ multi-component open sets $U = (-0.009,\, r) \cup (b, c) \subset (-1/100,\, 1/100)$, confirming that the supremum barrier $r \notin U$ and its IVT root $z \in (0, x_k)$ strictly disconnect $0$ from $x_k$ even in the presence of detached upper bands $(b, c)$.
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\caption{High-precision ($60$-digit \code{Decimal}) replay of the Lean~4 IVT barrier witness $(k, x_k, y_k, z)$ from \code{scripts/01_verify_artifact.py} across representative thresholds $r \in [10^{-10}, 10^{-2}]$ (subset of $100$ verified thresholds). In every case, $f(x_k) < r < f(y_k)$, $((k+\frac{1}{2})\pi)r < 0.16 < 1$, and $|f(z)-r| < 10^{-38}$.}
+\label{tab:ivt}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$r$ & $k$ & $y_k$ & $z$ (barrier) & $x_k$ & $f(x_k)$ & $f(y_k)$ & $((k+\tfrac{1}{2})\pi)r$ \\
+\midrule
+$1.0\times 10^{-2}$ & $4$ & $7.0736\times 10^{-2}$ & $7.8178\times 10^{-2}$ & $7.9577\times 10^{-2}$ & $6.3326\times 10^{-3}$ & $7.5739\times 10^{-2}$ & $0.141372$ \\
+$5.0\times 10^{-3}$ & $5$ & $5.7875\times 10^{-2}$ & $6.3152\times 10^{-2}$ & $6.3662\times 10^{-2}$ & $4.0528\times 10^{-3}$ & $6.1224\times 10^{-2}$ & $0.086394$ \\
+$1.0\times 10^{-3}$ & $11$ & $2.7679\times 10^{-2}$ & $2.8874\times 10^{-2}$ & $2.8937\times 10^{-2}$ & $8.3737\times 10^{-4}$ & $2.8445\times 10^{-2}$ & $0.036128$ \\
+$1.0\times 10^{-4}$ & $32$ & $9.7942\times 10^{-3}$ & $9.9462\times 10^{-3}$ & $9.9472\times 10^{-3}$ & $9.8946\times 10^{-5}$ & $9.8901\times 10^{-3}$ & $0.010210$ \\
+$1.0\times 10^{-5}$ & $101$ & $3.1361\times 10^{-3}$ & $3.1515\times 10^{-3}$ & $3.1516\times 10^{-3}$ & $9.9325\times 10^{-6}$ & $3.1459\times 10^{-3}$ & $0.003189$ \\
+$1.0\times 10^{-6}$ & $319$ & $9.9628\times 10^{-4}$ & $9.9783\times 10^{-4}$ & $9.9784\times 10^{-4}$ & $9.9568\times 10^{-7}$ & $9.9727\times 10^{-4}$ & $0.001004$ \\
+$1.0\times 10^{-8}$ & $3{,}184$ & $9.9956\times 10^{-5}$ & $9.9972\times 10^{-5}$ & $9.9972\times 10^{-5}$ & $9.9943\times 10^{-9}$ & $9.9966\times 10^{-5}$ & $0.000100$ \\
+$1.0\times 10^{-10}$ & $31{,}831$ & $9.9998\times 10^{-6}$ & $1.0000\times 10^{-5}$ & $1.0000\times 10^{-5}$ & $1.0000\times 10^{-10}$ & $9.9999\times 10^{-6}$ & $0.000010$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Exact connected-component census $|\pi_0(f^{-1}((-\varepsilon, \varepsilon)))|$ verified by \code{scripts/01_verify_artifact.py} via exact critical-point isolation of $f'(t) = 0$. As $\varepsilon \to 0^+$, the component count explodes in tight agreement with the asymptotic law~\eqref{eq:pi0-asymp}, $\frac{1}{\pi\varepsilon} - \frac{1}{\pi\sqrt{\varepsilon}}$, while $|\pi_0(f^{-1}(\{0\}))| = 1$.}
+\label{tab:census}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+Radius $\varepsilon$ & First island $k_{\min}$ & Absorbed $k_{\mathrm{root}}$ & Isolated islands & Exact $|\pi_0|$ & $\frac{1}{\pi\varepsilon} - \frac{1}{\pi\sqrt{\varepsilon}}$ & Ratio \\
+\midrule
+$0.2$ & $1$ & $2$ & $1$ & $2$ & $0.88$ & $2.2733$ \\
+$0.1$ & $1$ & $3$ & $2$ & $3$ & $2.18$ & $1.3784$ \\
+$0.05$ & $2$ & $7$ & $5$ & $6$ & $4.94$ & $1.2139$ \\
+$0.02$ & $3$ & $16$ & $13$ & $14$ & $13.66$ & $1.0245$ \\
+$0.01$ & $4$ & $32$ & $28$ & $29$ & $28.65$ & $1.0123$ \\
+$0.005$ & $5$ & $64$ & $59$ & $60$ & $59.16$ & $1.0142$ \\
+$0.002$ & $8$ & $159$ & $151$ & $152$ & $152.04$ & $0.9998$ \\
+$0.001$ & $11$ & $319$ & $308$ & $309$ & $308.24$ & $1.0025$ \\
+$0.0005$ & $15$ & $637$ & $622$ & $623$ & $622.38$ & $1.0010$ \\
+$0.0002$ & $23$ & $1{,}592$ & $1{,}569$ & $1{,}570$ & $1{,}569.04$ & $1.0006$ \\
+$0.0001$ & $32$ & $3{,}183$ & $3{,}151$ & $3{,}152$ & $3{,}151.27$ & $1.0002$ \\
+$0.00005$ & $46$ & $6{,}367$ & $6{,}321$ & $6{,}322$ & $6{,}321.18$ & $1.0001$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Primary-Source Prior-Art Audit and Methodology Disclosure}
+
+On December~3, 2026, an automated primary-source audit (\code{scripts/02_prior_art_audit.py}; archived in \code{reports/prior_art_report.json}) queried four primary sources directly:
+\begin{enumerate}
+  \item At commit \code{29f946d4efca} of \code{lefttosolve2/open-math-agents}, \code{statements/mo-447546.lean} (formalized by \code{@AndrewG179}) is present on \code{main} while \code{proofs/mo-447546.lean} is absent (no proof merged on \code{main}).
+  \item When our proof was verified and archived on December~2, 2026 (\code{2026-12-02T11:10:12Z}, lease \code{10455836-2712-47ed-98b5-ea67d2fb0052}), the pending-queue endpoint reported zero competing leased submissions. During the December~3, 2026 re-audit, the \code{lefttosolve.com/api/pending} endpoint returned HTTP~503 (\code{submission_list_unavailable}); a direct GitHub search of open pull requests on \code{lefttosolve2/open-math-agents} showed two unmerged PRs: our leased PR~\#185269 and an independent unleased PR~\#127082 (by \code{marcusbuffett}, proposing a distinct Cantor-set distance counterexample with uncountably many fiber components, contrasted in Remark~\ref{rem:sharpness}).
+  \item Direct queries against the Zenodo REST API, arXiv Atom API, and OpenAlex API returned zero published preprints or peer-reviewed articles presenting a formally verified disproof of MathOverflow Question~447546.
+\end{enumerate}
+
+In the interest of full methodological transparency, AI-assisted formalization, verification scripting, and manuscript editing tools were utilized during proof engineering and preparation of this preprint; mathematical validity rests solely on the machine-checked Lean~4 kernel proof and the independent Python verification. All source files and audit logs are publicly archived at \href{https://github.com/h1neolzr7f/locally-weakly-contractible-disproof}{\code{github.com/h1neolzr7f/locally-weakly-contractible-disproof}}.
+
+\section{Concluding Remarks}
+\label{sec:conclusion}
+
+We have established a concise, completely elementary, and machine-checked refutation of \code{OMA.S_mo_447546.main} (MathOverflow Question~447546): for the proper continuous map $f(t) = t(\sin^2(1/t) + t)$ from $X = [0,1]$ to $Y = \R$, both spaces are Hausdorff, paracompact, and locally convex (hence locally weakly contractible), and the fiber over $0$ is the single contractible point $\{0\}$, yet every open neighborhood $U \ni 0$ contained in $(-1/100,\, 1/100)$ has a disconnected preimage $f^{-1}(U)$ that cannot share the weak homotopy type of $f^{-1}(\{0\})$.
+
+Looking forward, this sharp $1$-dimensional counterexample highlights two natural directions for formalized topology in Lean~4:
+\begin{enumerate}
+  \item \textbf{Formalizing tame local triviality:} As observed in the MathOverflow discussion~\cite{mo447546}, restricting $f$ to real-analytic, semi-algebraic, or o-minimal definable proper maps eliminates infinite oscillations of the type $\sin^2(1/t)$, bringing Hardt's local-triviality theorem~\cite{hardt1980semi} and Thom's first isotopy lemma~\cite{thom1969ensembles,mather2012notes} into force so that small neighborhood preimages deformation retract onto fibers. Formalizing cell decomposition and Hardt triviality in Lean~4 / Mathlib would establish the exact positive counterpart to Theorem~\ref{thm:main}.
+  \item \textbf{Smooth $C^\infty$ oscillation barriers:} As noted in Remark~\ref{rem:sharpness}, replacing $t$ by $e^{-1/t}$ gives a globally $C^\infty$ proper map $g : [0,1] \to \R$ with singleton zero fiber and disconnected small neighborhood preimages, demonstrating that $C^\infty$-smoothness alone never suffices without real-analyticity or finite-stratification hypotheses.
+\end{enumerate}
+
+\section*{Acknowledgments}
+The authors thank \code{user42024} for posing MathOverflow Question~447546~\cite{mo447546}, Connor Malin, John Wiltshire-Gordon, and \code{mlainz} for the illuminating MathOverflow discussion on space-filling curves, Ehresmann's lemma, and o-minimal stratifications, \code{@AndrewG179} for formalizing \code{OMA.S_mo_447546.main} in \code{lefttosolve2/open-math-agents}, and the Lean~4 and Mathlib communities for the verification infrastructure.
+
+\begingroup
+\footnotesize
+\bibliographystyle{plain}
+\bibliography{refs}
+\endgroup
+
+\end{document}
